@@ -168,13 +168,13 @@ def _yields_docs(func: Function, **kwargs: Any) -> DocstringSectionYields | None
 
     if isinstance(annotation, ExprSubscript):
         if annotation.canonical_path in {"typing.Generator", "typing_extensions.Generator"}:
-            yield_annotation = annotation.slice.elements[0]  # ty:ignore[unresolved-attribute]
+            yield_annotation = annotation.slice.elements[0]  # ty:ignore[missing-attribute]
         elif annotation.canonical_path in {"typing.Iterator", "typing_extensions.Iterator"}:
             yield_annotation = annotation.slice
 
     if yield_annotation:
         if isinstance(yield_annotation, ExprSubscript) and yield_annotation.is_tuple:
-            yield_elements = yield_annotation.slice.elements  # ty:ignore[unresolved-attribute]
+            yield_elements = yield_annotation.slice.elements  # ty:ignore[missing-attribute]
         else:
             yield_elements = [yield_annotation]
         yield_data = [
@@ -196,7 +196,7 @@ def _receives_docs(func: Function, **kwargs: Any) -> DocstringSectionReceives | 
         "typing.Generator",
         "typing_extensions.Generator",
     }:
-        receive_annotation = annotation.slice.elements[1]  # ty:ignore[unresolved-attribute]
+        receive_annotation = annotation.slice.elements[1]  # ty:ignore[missing-attribute]
 
     if receive_annotation:
         if isinstance(receive_annotation, ExprSubscript) and receive_annotation.is_tuple:
@@ -222,7 +222,7 @@ def _returns_docs(func: Function, **kwargs: Any) -> DocstringSectionReturns | No
         "typing.Generator",
         "typing_extensions.Generator",
     }:
-        return_annotation = annotation.slice.elements[2]  # ty:ignore[unresolved-attribute]
+        return_annotation = annotation.slice.elements[2]  # ty:ignore[missing-attribute]
     elif isinstance(annotation, ExprSubscript) and annotation.canonical_path in {
         "typing.Annotated",
         "typing_extensions.Annotated",
@@ -231,7 +231,7 @@ def _returns_docs(func: Function, **kwargs: Any) -> DocstringSectionReturns | No
 
     if return_annotation:
         if isinstance(return_annotation, ExprSubscript) and return_annotation.is_tuple:
-            return_elements = return_annotation.slice.elements  # ty:ignore[unresolved-attribute]
+            return_elements = return_annotation.slice.elements  # ty:ignore[missing-attribute]
         else:
             return_elements = [return_annotation]
         return_data = [
@@ -249,7 +249,7 @@ def _warns_docs(attr_or_func: Attribute | Function, **kwargs: Any) -> DocstringS
     if attr_or_func.is_attribute:
         annotation = attr_or_func.annotation
     elif attr_or_func.is_function:
-        annotation = attr_or_func.returns  # ty:ignore[unresolved-attribute]
+        annotation = attr_or_func.returns  # ty:ignore[missing-union-attribute]
     else:
         return None
     metadata = _metadata(annotation)
@@ -262,7 +262,7 @@ def _raises_docs(attr_or_func: Attribute | Function, **kwargs: Any) -> Docstring
     if attr_or_func.is_attribute:
         annotation = attr_or_func.annotation
     elif attr_or_func.is_function:
-        annotation = attr_or_func.returns  # ty:ignore[unresolved-attribute]
+        annotation = attr_or_func.returns  # ty:ignore[missing-union-attribute]
     else:
         return None
     metadata = _metadata(annotation)
@@ -278,7 +278,7 @@ def _deprecated_docs(
     if attr_or_func.is_attribute:
         annotation = attr_or_func.annotation
     elif attr_or_func.is_function:
-        annotation = attr_or_func.returns  # ty:ignore[unresolved-attribute]
+        annotation = attr_or_func.returns  # ty:ignore[missing-union-attribute]
     else:
         return None
     metadata = _metadata(annotation)
