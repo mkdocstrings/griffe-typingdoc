@@ -1,0 +1,11 @@
+# Griffe TypingDoc
+
+> Griffe extension for PEP 727 – Documentation Metadata in Typing.
+
+## Usage
+
+- [Overview](<https://mkdocstrings.github.io/griffe-typingdoc/0.3.3/index.md>)
+
+## API
+
+- [API reference](<https://mkdocstrings.github.io/griffe-typingdoc/0.3.3/reference/api/index.md>)
